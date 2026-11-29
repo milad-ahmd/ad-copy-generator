@@ -1,5 +1,5 @@
 > [!NOTE]
-> **This skill now lives in the main collection: [milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills/tree/main/skills/ad-copy-generator)**. Please ⭐ star it there; that's where updates land first.
+> **This skill lives in the main collection: [milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills/tree/main/skills/ad-copy-generator)**. Please ⭐ star it there; that's where updates land first.
 > Docs: **https://milad-ahmd.github.io/agent-skills/skills/ad-copy-generator/** · Claude Code: `/plugin install all-skills --marketplace milad-ahmd/agent-skills`
 
 <div align="center">
@@ -48,13 +48,33 @@ Create Google RSA headlines for this landing page
 
 The full workflow, rules and output format are in [`SKILL.md`](skills/ad-copy-generator/SKILL.md).
 
+## 🔎 Sample output
+
+`copy_limits.py` is plain Python 3 with no dependencies. Real output on a first draft of a Google Search ad, the kind of line a model writes when it counts by eye:
+
+```text
+$ python3 copy_limits.py ad.txt
+
+OK      25/30   google-ads.headline            Payroll Done in 5 Minutes
+OVER    31/30   google-ads.headline            Built for Teams Under 50 People
+OK      23/30   google-ads.headline            Try It Free for 30 Days
+OK      29/30   google-ads.headline            Automatic Tax Filing Included
+OK      84/90   google-ads.description         Run payroll, file taxes and pay contractors from one scre...
+OK      83/90   google-ads.description         Rated 4.8 by 2,000 small businesses. No setup fees, cance...
+OK       7/15   google-ads.path                payroll
+OVER    20/15   google-ads.path                small-business-teams
+8 item(s), 2 over a limit, 0 rule error(s)
+```
+
+Every limit is cited from Google's and LinkedIn's own help pages. The agent rewrites each OVER line, runs it again, and delivers the copy with the counts. Meta and TikTok limits are not checked, and the skill says so.
+
 ## 🧩 More skills
 
 See the full collection: **[milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills)**.
 
 ## 🤝 Contributing
 
-Issues and PRs are welcome, especially real-world before/after examples.
+This repo is a read-only mirror. Please open issues and PRs in **[milad-ahmd/agent-skills](https://github.com/milad-ahmd/agent-skills)**.
 
 ## 📄 License
 
